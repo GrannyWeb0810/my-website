@@ -1,0 +1,719 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>校享送校园外卖系统</title>
+    <!-- Bootstrap CSS -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <!-- Bootstrap Icons -->
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.10.0/font/bootstrap-icons.css">
+    <!-- 自定义CSS -->
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+    <!-- 导航栏 -->
+    <nav class="navbar navbar-expand-lg navbar-light bg-light fixed-top">
+        <div class="container">
+            <a class="navbar-brand" href="#" id="home-link">
+                <i class="bi bi-truck text-primary"></i> 校享送
+            </a>
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+            <div class="collapse navbar-collapse" id="navbarNav">
+                <ul class="navbar-nav ms-auto">
+                    <li class="nav-item">
+                        <a class="nav-link" href="#" id="nav-home">首页</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="#" id="nav-restaurants">食堂档口</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="#" id="nav-orders">我的订单</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="#" id="nav-cart">
+                            <i class="bi bi-cart3"></i> 购物车
+                            <span class="badge bg-danger" id="cart-count">0</span>
+                        </a>
+                    </li>
+                    <li class="nav-item dropdown" id="nav-user-dropdown" style="display: none;">
+                        <a class="nav-link dropdown-toggle" href="#" id="navbarDropdown" role="button" data-bs-toggle="dropdown">
+                            <i class="bi bi-person-circle"></i> <span id="user-name">用户</span>
+                        </a>
+                        <ul class="dropdown-menu">
+                            <li><a class="dropdown-item" href="#" id="nav-profile">个人中心</a></li>
+                            <li><a class="dropdown-item" href="#" id="nav-merchant">商户中心</a></li>
+                            <li><a class="dropdown-item" href="#" id="nav-rider">骑手中心</a></li>
+                            <li><hr class="dropdown-divider"></li>
+                            <li><a class="dropdown-item" href="#" id="nav-logout">退出登录</a></li>
+                        </ul>
+                    </li>
+                    <li class="nav-item" id="nav-login">
+                        <a class="nav-link" href="#" data-bs-toggle="modal" data-bs-target="#loginModal">登录/注册</a>
+                    </li>
+                </ul>
+            </div>
+        </div>
+    </nav>
+
+    <!-- 主要内容区域 -->
+    <main class="main-content">
+        <!-- 首页内容 -->
+        <section id="home-section" class="section active">
+            <div class="hero-section">
+                <div class="container">
+                    <div class="row align-items-center">
+                        <div class="col-md-6">
+                            <h1 class="display-4 fw-bold">校享送</h1>
+                            <p class="lead">校园专属外卖服务平台，为您带来便捷的校园美食体验</p>
+                            <div class="d-flex gap-3 mt-4">
+                                <a href="#" class="btn btn-primary btn-lg" id="order-now-btn">立即点餐</a>
+                                <a href="#" class="btn btn-outline-primary btn-lg" id="become-rider-btn">成为骑手</a>
+                            </div>
+                        </div>
+                        <div class="col-md-6">
+                            <img src="https://picsum.photos/seed/food-delivery/600/400.jpg" alt="外卖配送" class="img-fluid rounded">
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- 特色服务 -->
+            <div class="container py-5">
+                <h2 class="text-center mb-5">我们的特色服务</h2>
+                <div class="row g-4">
+                    <div class="col-md-4">
+                        <div class="card h-100 shadow-sm">
+                            <div class="card-body text-center">
+                                <i class="bi bi-shield-check text-primary fs-1 mb-3"></i>
+                                <h5 class="card-title">校园认证</h5>
+                                <p class="card-text">严格的校园身份认证，确保服务安全可靠</p>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="col-md-4">
+                        <div class="card h-100 shadow-sm">
+                            <div class="card-body text-center">
+                                <i class="bi bi-lightning-charge text-primary fs-1 mb-3"></i>
+                                <h5 class="card-title">快速配送</h5>
+                                <p class="card-text">校园专属骑手，平均配送时间不超过20分钟</p>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="col-md-4">
+                        <div class="card h-100 shadow-sm">
+                            <div class="card-body text-center">
+                                <i class="bi bi-star text-primary fs-1 mb-3"></i>
+                                <h5 class="card-title">品质保证</h5>
+                                <p class="card-text">精选食堂档口，确保餐品质量与口感</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- 食堂档口内容 -->
+        <section id="restaurants-section" class="section">
+            <div class="container py-4">
+                <h2 class="mb-4">食堂档口</h2>
+                
+                <!-- 搜索和筛选 -->
+                <div class="row mb-4">
+                    <div class="col-md-6">
+                        <div class="input-group">
+                            <input type="text" class="form-control" placeholder="搜索食堂或菜品" id="search-input">
+                            <button class="btn btn-outline-secondary" type="button" id="search-btn">
+                                <i class="bi bi-search"></i> 搜索
+                            </button>
+                        </div>
+                    </div>
+                    <div class="col-md-6">
+                        <select class="form-select" id="category-filter">
+                            <option value="">所有分类</option>
+                            <option value="主食">主食</option>
+                            <option value="菜品">菜品</option>
+                            <option value="汤品">汤品</option>
+                            <option value="饮品">饮品</option>
+                            <option value="小吃">小吃</option>
+                        </select>
+                    </div>
+                </div>
+                
+                <!-- 食堂列表 -->
+                <div class="row" id="restaurants-list">
+                    <!-- 食堂卡片将通过JavaScript动态生成 -->
+                </div>
+            </div>
+        </section>
+
+        <!-- 菜品详情内容 -->
+        <section id="dishes-section" class="section">
+            <div class="container py-4">
+                <div class="d-flex justify-content-between align-items-center mb-4">
+                    <h2 id="merchant-name">食堂档口</h2>
+                    <button class="btn btn-outline-secondary" id="back-to-restaurants">
+                        <i class="bi bi-arrow-left"></i> 返回食堂列表
+                    </button>
+                </div>
+                
+                <!-- 菜品分类标签 -->
+                <div class="mb-4">
+                    <ul class="nav nav-pills" id="dish-categories">
+                        <li class="nav-item">
+                            <a class="nav-link active" data-category="all" href="#">全部</a>
+                        </li>
+                        <li class="nav-item">
+                            <a class="nav-link" data-category="主食" href="#">主食</a>
+                        </li>
+                        <li class="nav-item">
+                            <a class="nav-link" data-category="菜品" href="#">菜品</a>
+                        </li>
+                        <li class="nav-item">
+                            <a class="nav-link" data-category="汤品" href="#">汤品</a>
+                        </li>
+                        <li class="nav-item">
+                            <a class="nav-link" data-category="饮品" href="#">饮品</a>
+                        </li>
+                        <li class="nav-item">
+                            <a class="nav-link" data-category="小吃" href="#">小吃</a>
+                        </li>
+                    </ul>
+                </div>
+                
+                <!-- 菜品列表 -->
+                <div class="row" id="dishes-list">
+                    <!-- 菜品卡片将通过JavaScript动态生成 -->
+                </div>
+            </div>
+        </section>
+
+        <!-- 购物车内容 -->
+        <section id="cart-section" class="section">
+            <div class="container py-4">
+                <h2 class="mb-4">购物车</h2>
+                
+                <div class="row">
+                    <div class="col-md-8">
+                        <div class="card">
+                            <div class="card-header">
+                                <h5 class="mb-0">购物车商品</h5>
+                            </div>
+                            <div class="card-body">
+                                <div id="cart-items">
+                                    <!-- 购物车项目将通过JavaScript动态生成 -->
+                                </div>
+                                <div id="empty-cart" class="text-center py-5" style="display: none;">
+                                    <i class="bi bi-cart-x fs-1 text-muted"></i>
+                                    <p class="mt-3 text-muted">购物车是空的，快去选择美食吧！</p>
+                                    <a href="#" class="btn btn-primary" id="go-to-restaurants">去点餐</a>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="col-md-4">
+                        <div class="card">
+                            <div class="card-header">
+                                <h5 class="mb-0">订单摘要</h5>
+                            </div>
+                            <div class="card-body">
+                                <div class="mb-3">
+                                    <label for="pickup-point" class="form-label">取餐点</label>
+                                    <select class="form-select" id="pickup-point">
+                                        <option value="">请选择取餐点</option>
+                                        <option value="1号宿舍楼下">1号宿舍楼下</option>
+                                        <option value="2号宿舍楼下">2号宿舍楼下</option>
+                                        <option value="3号宿舍楼下">3号宿舍楼下</option>
+                                        <option value="图书馆取餐点">图书馆取餐点</option>
+                                        <option value="教学楼A座取餐点">教学楼A座取餐点</option>
+                                        <option value="教学楼B座取餐点">教学楼B座取餐点</option>
+                                    </select>
+                                </div>
+                                <div class="d-flex justify-content-between mb-2">
+                                    <span>商品总价：</span>
+                                    <span id="subtotal">¥0.00</span>
+                                </div>
+                                <div class="d-flex justify-content-between mb-2">
+                                    <span>配送费：</span>
+                                    <span id="delivery-fee">¥2.00</span>
+                                </div>
+                                <hr>
+                                <div class="d-flex justify-content-between mb-3">
+                                    <strong>总计：</strong>
+                                    <strong id="total">¥2.00</strong>
+                                </div>
+                                <button class="btn btn-primary w-100" id="checkout-btn">提交订单</button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- 订单内容 -->
+        <section id="orders-section" class="section">
+            <div class="container py-4">
+                <h2 class="mb-4">我的订单</h2>
+                
+                <!-- 订单状态标签 -->
+                <ul class="nav nav-pills mb-4" id="order-tabs">
+                    <li class="nav-item">
+                        <a class="nav-link active" data-status="all" href="#">全部订单</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" data-status="待支付" href="#">待支付</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" data-status="待接单" href="#">待接单</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" data-status="待取餐" href="#">待取餐</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" data-status="配送中" href="#">配送中</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" data-status="已送达" href="#">已送达</a>
+                    </li>
+                </ul>
+                
+                <!-- 订单列表 -->
+                <div id="orders-list">
+                    <!-- 订单卡片将通过JavaScript动态生成 -->
+                </div>
+                
+                <!-- 空订单提示 -->
+                <div id="empty-orders" class="text-center py-5" style="display: none;">
+                    <i class="bi bi-receipt fs-1 text-muted"></i>
+                    <p class="mt-3 text-muted">您还没有订单，快去点餐吧！</p>
+                    <a href="#" class="btn btn-primary" id="go-order">去点餐</a>
+                </div>
+            </div>
+        </section>
+
+        <!-- 个人中心内容 -->
+        <section id="profile-section" class="section">
+            <div class="container py-4">
+                <div class="row">
+                    <div class="col-md-4">
+                        <div class="card">
+                            <div class="card-body text-center">
+                                <i class="bi bi-person-circle fs-1 text-primary mb-3"></i>
+                                <h5 id="profile-name">用户姓名</h5>
+                                <p class="text-muted" id="profile-user-type">学生</p>
+                                <p class="text-muted" id="profile-phone">手机号</p>
+                                <span class="badge bg-success" id="profile-auth-status">已认证</span>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="col-md-8">
+                        <div class="card">
+                            <div class="card-header">
+                                <h5 class="mb-0">个人信息</h5>
+                            </div>
+                            <div class="card-body">
+                                <form id="profile-form">
+                                    <div class="mb-3">
+                                        <label for="profile-name-input" class="form-label">姓名</label>
+                                        <input type="text" class="form-control" id="profile-name-input" required>
+                                    </div>
+                                    <div class="mb-3">
+                                        <label for="profile-phone-input" class="form-label">手机号</label>
+                                        <input type="tel" class="form-control" id="profile-phone-input" required>
+                                    </div>
+                                    <div class="mb-3">
+                                        <label for="profile-user-type-input" class="form-label">用户类型</label>
+                                        <select class="form-select" id="profile-user-type-input">
+                                            <option value="1">学生</option>
+                                            <option value="2">教职工</option>
+                                        </select>
+                                    </div>
+                                    <button type="submit" class="btn btn-primary">保存修改</button>
+                                </form>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- 商户中心内容 -->
+        <section id="merchant-section" class="section">
+            <div class="container py-4">
+                <h2 class="mb-4">商户中心</h2>
+                
+                <!-- 商户信息 -->
+                <div class="card mb-4">
+                    <div class="card-header">
+                        <h5 class="mb-0">商户信息</h5>
+                    </div>
+                    <div class="card-body">
+                        <div class="row">
+                            <div class="col-md-6">
+                                <p><strong>商户名称：</strong> <span id="merchant-info-name">食堂档口</span></p>
+                                <p><strong>联系电话：</strong> <span id="merchant-info-phone">138****8888</span></p>
+                            </div>
+                            <div class="col-md-6">
+                                <p><strong>营业状态：</strong> <span class="badge bg-success" id="merchant-status">营业中</span></p>
+                                <button class="btn btn-sm btn-outline-primary" id="toggle-business-status">切换营业状态</button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- 菜品管理 -->
+                <div class="card mb-4">
+                    <div class="card-header d-flex justify-content-between align-items-center">
+                        <h5 class="mb-0">菜品管理</h5>
+                        <button class="btn btn-primary" data-bs-toggle="modal" data-bs-target="#addDishModal">添加菜品</button>
+                    </div>
+                    <div class="card-body">
+                        <div class="table-responsive">
+                            <table class="table table-hover">
+                                <thead>
+                                    <tr>
+                                        <th>菜品名称</th>
+                                        <th>分类</th>
+                                        <th>价格</th>
+                                        <th>库存</th>
+                                        <th>状态</th>
+                                        <th>操作</th>
+                                    </tr>
+                                </thead>
+                                <tbody id="merchant-dishes-list">
+                                    <!-- 菜品列表将通过JavaScript动态生成 -->
+                                </tbody>
+                            </table>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- 订单管理 -->
+                <div class="card">
+                    <div class="card-header">
+                        <h5 class="mb-0">订单管理</h5>
+                    </div>
+                    <div class="card-body">
+                        <ul class="nav nav-pills mb-3" id="merchant-order-tabs">
+                            <li class="nav-item">
+                                <a class="nav-link active" data-status="待接单" href="#">待接单</a>
+                            </li>
+                            <li class="nav-item">
+                                <a class="nav-link" data-status="待取餐" href="#">待取餐</a>
+                            </li>
+                            <li class="nav-item">
+                                <a class="nav-link" data-status="配送中" href="#">配送中</a>
+                            </li>
+                            <li class="nav-item">
+                                <a class="nav-link" data-status="已完成" href="#">已完成</a>
+                            </li>
+                        </ul>
+                        <div id="merchant-orders-list">
+                            <!-- 订单列表将通过JavaScript动态生成 -->
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- 骑手中心内容 -->
+        <section id="rider-section" class="section">
+            <div class="container py-4">
+                <h2 class="mb-4">骑手中心</h2>
+                
+                <!-- 骑手信息 -->
+                <div class="card mb-4">
+                    <div class="card-header">
+                        <h5 class="mb-0">骑手信息</h5>
+                    </div>
+                    <div class="card-body">
+                        <div class="row">
+                            <div class="col-md-6">
+                                <p><strong>骑手编号：</strong> <span id="rider-no">R001</span></p>
+                                <p><strong>联系电话：</strong> <span id="rider-phone">138****8888</span></p>
+                            </div>
+                            <div class="col-md-6">
+                                <p><strong>工作状态：</strong> <span class="badge bg-success" id="rider-status">在线</span></p>
+                                <p><strong>账户余额：</strong> <span id="rider-balance">¥0.00</span></p>
+                                <button class="btn btn-sm btn-outline-primary" id="toggle-rider-status">切换工作状态</button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- 订单池 -->
+                <div class="card mb-4">
+                    <div class="card-header">
+                        <h5 class="mb-0">可接订单</h5>
+                    </div>
+                    <div class="card-body">
+                        <div id="available-orders-list">
+                            <!-- 可接订单列表将通过JavaScript动态生成 -->
+                        </div>
+                        <div id="no-available-orders" class="text-center py-5" style="display: none;">
+                            <i class="bi bi-inbox fs-1 text-muted"></i>
+                            <p class="mt-3 text-muted">暂无可接订单</p>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- 我的配送 -->
+                <div class="card">
+                    <div class="card-header">
+                        <h5 class="mb-0">我的配送</h5>
+                    </div>
+                    <div class="card-body">
+                        <ul class="nav nav-pills mb-3" id="rider-order-tabs">
+                            <li class="nav-item">
+                                <a class="nav-link active" data-status="待取餐" href="#">待取餐</a>
+                            </li>
+                            <li class="nav-item">
+                                <a class="nav-link" data-status="配送中" href="#">配送中</a>
+                            </li>
+                            <li class="nav-item">
+                                <a class="nav-link" data-status="已送达" href="#">已送达</a>
+                            </li>
+                        </ul>
+                        <div id="rider-orders-list">
+                            <!-- 配送订单列表将通过JavaScript动态生成 -->
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <!-- 登录/注册模态框 -->
+    <div class="modal fade" id="loginModal" tabindex="-1" aria-hidden="true">
+        <div class="modal-dialog">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h5 class="modal-title" id="loginModalTitle">登录</h5>
+                    <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+                </div>
+                <div class="modal-body">
+                    <!-- 登录表单 -->
+                    <form id="login-form" style="display: block;">
+                        <div class="mb-3">
+                            <label for="login-phone" class="form-label">手机号</label>
+                            <input type="tel" class="form-control" id="login-phone" required>
+                        </div>
+                        <div class="mb-3">
+                            <label for="login-password" class="form-label">密码</label>
+                            <input type="password" class="form-control" id="login-password" required>
+                        </div>
+                        <div class="d-grid gap-2">
+                            <button type="submit" class="btn btn-primary">登录</button>
+                            <button type="button" class="btn btn-link" id="show-register-form">没有账号？立即注册</button>
+                        </div>
+                    </form>
+                    
+                    <!-- 注册表单 -->
+                    <form id="register-form" style="display: none;">
+                        <div class="mb-3">
+                            <label for="register-phone" class="form-label">手机号</label>
+                            <input type="tel" class="form-control" id="register-phone" required>
+                        </div>
+                        <div class="mb-3">
+                            <label for="register-code" class="form-label">验证码</label>
+                            <div class="input-group">
+                                <input type="text" class="form-control" id="register-code" required>
+                                <button class="btn btn-outline-secondary" type="button" id="get-code-btn">获取验证码</button>
+                            </div>
+                        </div>
+                        <div class="mb-3">
+                            <label for="register-password" class="form-label">密码</label>
+                            <input type="password" class="form-control" id="register-password" required>
+                        </div>
+                        <div class="mb-3">
+                            <label for="register-confirm-password" class="form-label">确认密码</label>
+                            <input type="password" class="form-control" id="register-confirm-password" required>
+                        </div>
+                        <div class="mb-3">
+                            <label for="register-name" class="form-label">姓名</label>
+                            <input type="text" class="form-control" id="register-name" required>
+                        </div>
+                        <div class="mb-3">
+                            <label for="register-user-type" class="form-label">用户类型</label>
+                            <select class="form-select" id="register-user-type">
+                                <option value="1">学生</option>
+                                <option value="2">教职工</option>
+                                <option value="3">商户</option>
+                                <option value="4">骑手</option>
+                            </select>
+                        </div>
+                        <div class="d-grid gap-2">
+                            <button type="submit" class="btn btn-primary">注册</button>
+                            <button type="button" class="btn btn-link" id="show-login-form">已有账号？立即登录</button>
+                        </div>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- 校园身份认证模态框 -->
+    <div class="modal fade" id="authModal" tabindex="-1" aria-hidden="true">
+        <div class="modal-dialog">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h5 class="modal-title">校园身份认证</h5>
+                    <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+                </div>
+                <div class="modal-body">
+                    <form id="auth-form">
+                        <div class="mb-3">
+                            <label for="auth-user-no" class="form-label">学号/工号</label>
+                            <input type="text" class="form-control" id="auth-user-no" required>
+                        </div>
+                        <div class="mb-3">
+                            <label for="auth-password" class="form-label">校园系统密码</label>
+                            <input type="password" class="form-control" id="auth-password" required>
+                        </div>
+                        <div class="d-grid gap-2">
+                            <button type="submit" class="btn btn-primary">认证</button>
+                        </div>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- 添加菜品模态框 -->
+    <div class="modal fade" id="addDishModal" tabindex="-1" aria-hidden="true">
+        <div class="modal-dialog">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h5 class="modal-title">添加菜品</h5>
+                    <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+                </div>
+                <div class="modal-body">
+                    <form id="add-dish-form">
+                        <div class="mb-3">
+                            <label for="dish-name" class="form-label">菜品名称</label>
+                            <input type="text" class="form-control" id="dish-name" required>
+                        </div>
+                        <div class="mb-3">
+                            <label for="dish-category" class="form-label">分类</label>
+                            <select class="form-select" id="dish-category">
+                                <option value="主食">主食</option>
+                                <option value="菜品">菜品</option>
+                                <option value="汤品">汤品</option>
+                                <option value="饮品">饮品</option>
+                                <option value="小吃">小吃</option>
+                            </select>
+                        </div>
+                        <div class="mb-3">
+                            <label for="dish-price" class="form-label">价格</label>
+                            <input type="number" class="form-control" id="dish-price" step="0.01" min="0" required>
+                        </div>
+                        <div class="mb-3">
+                            <label for="dish-stock" class="form-label">库存</label>
+                            <input type="number" class="form-control" id="dish-stock" min="0" required>
+                        </div>
+                        <div class="mb-3">
+                            <label for="dish-description" class="form-label">描述</label>
+                            <textarea class="form-control" id="dish-description" rows="3"></textarea>
+                        </div>
+                        <div class="d-grid gap-2">
+                            <button type="submit" class="btn btn-primary">添加</button>
+                        </div>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- 订单详情模态框 -->
+    <div class="modal fade" id="orderDetailModal" tabindex="-1" aria-hidden="true">
+        <div class="modal-dialog modal-lg">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h5 class="modal-title">订单详情</h5>
+                    <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+                </div>
+                <div class="modal-body">
+                    <div id="order-detail-content">
+                        <!-- 订单详情将通过JavaScript动态生成 -->
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- 评价订单模态框 -->
+    <div class="modal fade" id="reviewModal" tabindex="-1" aria-hidden="true">
+        <div class="modal-dialog">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h5 class="modal-title">评价订单</h5>
+                    <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+                </div>
+                <div class="modal-body">
+                    <form id="review-form">
+                        <input type="hidden" id="review-order-id">
+                        <div class="mb-3">
+                            <label class="form-label">评分</label>
+                            <div class="d-flex gap-1" id="rating-stars">
+                                <i class="bi bi-star fs-3 text-warning" data-rating="1"></i>
+                                <i class="bi bi-star fs-3 text-warning" data-rating="2"></i>
+                                <i class="bi bi-star fs-3 text-warning" data-rating="3"></i>
+                                <i class="bi bi-star fs-3 text-warning" data-rating="4"></i>
+                                <i class="bi bi-star fs-3 text-warning" data-rating="5"></i>
+                            </div>
+                        </div>
+                        <div class="mb-3">
+                            <label for="review-content" class="form-label">评价内容</label>
+                            <textarea class="form-control" id="review-content" rows="3" required></textarea>
+                        </div>
+                        <div class="d-grid gap-2">
+                            <button type="submit" class="btn btn-primary">提交评价</button>
+                        </div>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- 售后投诉模态框 -->
+    <div class="modal fade" id="complaintModal" tabindex="-1" aria-hidden="true">
+        <div class="modal-dialog">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h5 class="modal-title">售后投诉</h5>
+                    <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+                </div>
+                <div class="modal-body">
+                    <form id="complaint-form">
+                        <input type="hidden" id="complaint-order-id">
+                        <div class="mb-3">
+                            <label for="complaint-type" class="form-label">投诉类型</label>
+                            <select class="form-select" id="complaint-type" required>
+                                <option value="">请选择投诉类型</option>
+                                <option value="餐品不符">餐品不符</option>
+                                <option value="餐品变质">餐品变质</option>
+                                <option value="配送超时">配送超时</option>
+                                <option value="骑手服务差">骑手服务差</option>
+                            </select>
+                        </div>
+                        <div class="mb-3">
+                            <label for="complaint-content" class="form-label">投诉描述</label>
+                            <textarea class="form-control" id="complaint-content" rows="3" required></textarea>
+                        </div>
+                        <div class="d-grid gap-2">
+                            <button type="submit" class="btn btn-primary">提交投诉</button>
+                        </div>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Bootstrap JS -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+    <!-- 自定义JS -->
+    <script src="js/app.js"></script>
+</body>
+</html>
